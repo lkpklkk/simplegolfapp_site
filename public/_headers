@@ -1,0 +1,12 @@
+# Cloudflare response headers.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Fonts, pictures and loops change rarely; a new version should get a new file name.
+/assets/*
+  Cache-Control: public, max-age=604800
+/*/support/faq/*
+  Cache-Control: public, max-age=604800

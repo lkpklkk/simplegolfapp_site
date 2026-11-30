@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found · Simple Golf Apps</title>
+<meta name="description" content="That one found the water: this page isn’t on simplegolfapp.co.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F5F6F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/assets/fonts/evolventa-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+  /* The 404's picture: a shot traced in the app's own colours (orange where it was seen, yellow
+     dashes for the predicted rest) that lands in a pond, where earlier balls already rest. */
+  :root { --grass: #8DB09A; --bank: #6E9A80; --water: #6FA3C4; --water-deep: #5C93B7; --ball: #FFFFFF; --ripple: rgba(255,255,255,0.85); }
+  @media (prefers-color-scheme: dark) { :root { --grass: #2F4A3A; --bank: #24392D; --water: #2E5E7E; --water-deep: #264F6B; --ball: #DDE3E0; --ripple: rgba(255,255,255,0.55); } }
+  .hazard { margin: 1.5rem 0 0; }
+  .hazard svg { display: block; width: 100%; height: auto; }
+  .landed { display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 0.75rem; padding: 0.35rem 0.8rem; border-radius: 999px;
+            background: var(--surface); color: var(--text); border: 1px solid var(--separator); font-size: 0.8125rem; font-weight: 700; }
+  .landed::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #6FA3C4; }
+  /* The finished picture is the default; the shot plays only when script adds .play. */
+  @media (prefers-reduced-motion: no-preference) {
+    .play .seen { stroke-dasharray: 520; stroke-dashoffset: 520; animation: draw 1.1s cubic-bezier(0.3, 0.1, 0.4, 1) 0.2s forwards; }
+    .play .predicted, .play .splash { opacity: 0; animation: show 0.2s ease-out 1.3s forwards; }
+    .play .ripple { transform-origin: 470px 207px; transform-box: view-box; animation: ripple 2.4s ease-out 1.35s infinite; opacity: 0; }
+    .play .ripple.r2 { animation-delay: 1.75s; } .play .ripple.r3 { animation-delay: 2.15s; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes show { to { opacity: 1; } }
+    @keyframes ripple { 0% { opacity: 0.9; transform: scale(0.3); } 100% { opacity: 0; transform: scale(1.4); } }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap top">
+  <a class="studio" href="/">Simple Golf Apps</a>
+  <nav aria-label="Apps"><a href="/rangebuddy/">RangeBuddy</a><a href="/simpletracer/">SimpleTracer</a></nav>
+</header>
+
+<main id="main" class="wrap narrow">
+  <h1 class="title">That one found the water.</h1>
+  <p class="lede">You’re not supposed to hit here.</p>
+
+  <figure class="hazard" aria-label="A golf shot traced in orange, its predicted landing dashed in yellow, splashing into a pond that already holds three balls">
+    <svg viewBox="0 0 640 280" role="img" aria-hidden="true">
+      <!-- Fairway and the pond's bank -->
+      <path d="M0 218 C 90 208 250 220 340 226 S 560 214 640 226 L 640 280 L 0 280 Z" fill="var(--grass)"/>
+      <ellipse cx="470" cy="226" rx="132" ry="30" fill="var(--bank)"/>
+      <ellipse cx="470" cy="228" rx="122" ry="25" fill="var(--water)"/>
+      <ellipse cx="470" cy="236" rx="100" ry="15" fill="var(--water-deep)"/>
+      <!-- Balls already in the water -->
+      <circle cx="412" cy="240" r="5" fill="var(--ball)" opacity="0.45"/>
+      <circle cx="503" cy="244" r="5" fill="var(--ball)" opacity="0.4"/>
+      <circle cx="540" cy="234" r="4.5" fill="var(--ball)" opacity="0.35"/>
+      <!-- Tee -->
+      <circle cx="60" cy="207" r="4" fill="var(--ball)"/>
+      <!-- The flight: seen (tracer orange), then predicted (yellow dashes) into the pond -->
+      <path class="seen" d="M60 207 Q 252 -13.6 399.2 117.9" fill="none" stroke="#F05A1A" stroke-width="5" stroke-linecap="round"/>
+      <path class="predicted" d="M399.2 117.9 Q 436 150.8 470 206" fill="none" stroke="#FFD60A" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 8"/>
+      <!-- Splash -->
+      <g class="splash" fill="var(--ripple)">
+        <circle cx="462" cy="192" r="2.6"/><circle cx="476" cy="186" r="2.2"/><circle cx="486" cy="196" r="1.8"/><circle cx="455" cy="200" r="1.6"/>
+      </g>
+      <g fill="none" stroke="var(--ripple)" stroke-width="2">
+        <ellipse class="ripple" cx="470" cy="207" rx="20" ry="4.5" opacity="0.8"/>
+        <ellipse class="ripple r2" cx="470" cy="207" rx="34" ry="7" opacity="0.45"/>
+        <ellipse class="ripple r3" cx="470" cy="207" rx="48" ry="9.5" opacity="0.2"/>
+      </g>
+    </svg>
+    <figcaption class="landed">Traced · landed in the water</figcaption>
+  </figure>
+
+  <section aria-labelledby="drop-heading">
+    <h2 class="section-header" id="drop-heading">Take a drop</h2>
+    <ul class="group">
+      <li class="row"><a class="row-body" href="/">Simple Golf Apps home</a></li>
+      <li class="row"><a class="row-body" href="/rangebuddy/">RangeBuddy</a></li>
+      <li class="row"><a class="row-body" href="/simpletracer/">SimpleTracer</a></li>
+      <li class="row"><a class="row-body" href="/rangebuddy/support/">RangeBuddy support</a></li>
+      <li class="row"><a class="row-body" href="/simpletracer/support/">SimpleTracer support</a></li>
+    </ul>
+  </section>
+</main>
+<script>
+  // Play the shot once, only when someone can see it and motion is allowed.
+  (function () {
+    var fig = document.querySelector(".hazard");
+    if (document.visibilityState === "visible" && !matchMedia("(prefers-reduced-motion: reduce)").matches) fig.classList.add("play");
+  })();
+</script>
+
+<footer class="wrap foot">
+  <div><h3>RangeBuddy</h3><ul><li><a href="/rangebuddy/">About</a></li><li><a href="/rangebuddy/support/">Support</a></li><li><a href="/rangebuddy/privacy/">Privacy</a></li></ul></div>
+  <div><h3>SimpleTracer</h3><ul><li><a href="/simpletracer/">About</a></li><li><a href="/simpletracer/support/">Support</a></li><li><a href="/simpletracer/privacy/">Privacy</a></li></ul></div>
+  <div><h3>Contact</h3><ul><li><a href="mailto:keplee99@gmail.com">keplee99@gmail.com</a></li></ul></div>
+  <div><h3><a href="/">Simple Golf Apps</a></h3><ul><li>© 2026 Keping</li></ul></div>
+</footer>
+</body>
+</html>

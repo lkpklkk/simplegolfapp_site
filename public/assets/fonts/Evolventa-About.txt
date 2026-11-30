@@ -1,0 +1,12 @@
+Evolventa
+=========
+
+Designer: Alex I. Kuznetsov
+Copyright: © 2016 Alex I. Kuznetsov; based on URW Gothic L © URW++
+License: GPL
+Source: https://evolventa.github.io
+
+Each font file also carries its own copyright, license and license URL
+in its name table (name IDs 0, 13 and 14).
+
+Exported from 72pt.

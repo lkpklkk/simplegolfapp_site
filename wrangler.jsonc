@@ -1,0 +1,17 @@
+// Cloudflare Workers static assets: serves ./public as simplegolfapp.co. No Worker script.
+// Deploy: npx wrangler deploy   (or connect the GitHub repo in the Cloudflare dashboard).
+{
+  "name": "simplegolfapp",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    // /404.html for any missing path, with a real 404 status.
+    "not_found_handling": "404-page",
+    // /rangebuddy and /rangebuddy/ both serve /rangebuddy/index.html, redirecting to the slash form.
+    "html_handling": "auto-trailing-slash"
+  },
+  // www.simplegolfapp.co goes to the bare domain with a Redirect Rule (README), not here.
+  "routes": [
+    { "pattern": "simplegolfapp.co", "custom_domain": true }
+  ]
+}

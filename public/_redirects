@@ -1,0 +1,8 @@
+# Cloudflare redirects (also read by Cloudflare Pages). One rule per line: from  to  status.
+
+# SimpleTracer's old name and the old RangeBuddy site's paths for it.
+/livetracer/*   /simpletracer/:splat   301
+/livetracer     /simpletracer/         301
+
+# At launch, the /get/ pages can become store redirects here instead of their script, e.g.
+# /rangebuddy/get   https://apps.apple.com/app/id0000000000?pt=PROVIDER&ct=web   302

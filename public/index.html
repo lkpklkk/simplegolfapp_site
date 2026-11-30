@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simple Golf Apps: Golf Shot Tracer &amp; Swing Recorder</title>
+<meta name="description" content="RangeBuddy records every swing at the driving range, hands free. SimpleTracer draws your golf ball’s flight live as you film. iPhone apps, no account.">
+<link rel="canonical" href="https://simplegolfapp.co/">
+<meta name="theme-color" content="#F5F6F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+
+<!-- Link previews (iMessage, WhatsApp, Slack, X, Facebook). -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simple Golf Apps">
+<meta property="og:title" content="Simple Golf Apps: golf shot tracer &amp; swing recorder for iPhone">
+<meta property="og:description" content="Optimized iPhone apps for filming your golf swing and golf ball.">
+<meta property="og:url" content="https://simplegolfapp.co/">
+<meta property="og:image" content="https://simplegolfapp.co/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RangeBuddy counting a swing at the range beside SimpleTracer tracing a tee shot live">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Fonts the first view needs, fetched early. -->
+<link rel="preload" href="/assets/fonts/evolventa-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/merriweather-400.woff2" as="font" type="font/woff2" crossorigin>
+
+<!-- What the page is about, for search engines and AI assistants. Keep it matching the visible text. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://simplegolfapp.co/#org",
+      "name": "Simple Golf Apps",
+      "url": "https://simplegolfapp.co/",
+      "email": "keplee99@gmail.com",
+      "founder": { "@id": "https://simplegolfapp.co/#keping" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://simplegolfapp.co/#keping",
+      "name": "Keping",
+      "jobTitle": "Software engineer",
+      "homeLocation": { "@type": "Place", "name": "Toronto, Ontario, Canada" },
+      "sameAs": ["https://www.instagram.com/side_quests_mainly"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://simplegolfapp.co/#site",
+      "url": "https://simplegolfapp.co/",
+      "name": "Simple Golf Apps",
+      "publisher": { "@id": "https://simplegolfapp.co/#org" }
+    },
+    {
+      "@type": "MobileApplication",
+      "name": "RangeBuddy",
+      "alternateName": "RangeBuddy: Golf Practice Cam",
+      "url": "https://simplegolfapp.co/rangebuddy/",
+      "image": "https://simplegolfapp.co/assets/img/rangebuddy-icon.svg",
+      "operatingSystem": "iOS",
+      "applicationCategory": "SportsApplication",
+      "description": "A golf practice camera for the driving range. Prop your iPhone up, start once and hit: every swing saves as its own clip with the ball flight traced. Free; RangeBuddy Plus+ is an optional one-time purchase that adds tracer styles, colour themes, app icons and watermarks.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@id": "https://simplegolfapp.co/#org" }
+    },
+    {
+      "@type": "MobileApplication",
+      "name": "SimpleTracer",
+      "alternateName": ["SimpleTracer: Golf Shot Tracer", "LiveTracer"],
+      "url": "https://simplegolfapp.co/simpletracer/",
+      "image": "https://simplegolfapp.co/assets/img/simpletracer-icon.svg",
+      "operatingSystem": "iOS",
+      "applicationCategory": "SportsApplication",
+      "description": "A robust, real-time golf shot tracer that adds a tracer to any shot as you film it. It traces the ball live in 4K at 60 fps, through zoom and after the ball leaves the frame, steadies the scene in real time, and estimates carry. Live tracing, carry and saving are free; SimpleTracer Pro (monthly, yearly or lifetime) adds the Broadcast, Comet and Ball styles, a target marker, 4K export and no watermark.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@id": "https://simplegolfapp.co/#org" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is the difference between RangeBuddy and SimpleTracer?",
+          "acceptedAnswer": { "@type": "Answer", "text": "RangeBuddy is for practising alone at the driving range: set your iPhone down, start once, and it saves every swing as its own clip with the shot traced. SimpleTracer is a robust shot tracer for any shot you film: it draws the ball’s flight live, in 4K at 60 fps, even when you zoom in or the ball leaves the frame." } },
+        { "@type": "Question", "name": "Are the apps free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Both are free to download. In RangeBuddy, recording, the tracer, review, drawing and sharing are free; RangeBuddy Plus+ is an optional one-time purchase, not a subscription, that adds tracer styles, colour themes, app icons and watermarks. In SimpleTracer, live tracing, carry and saving are free in the Raw and Filled styles; SimpleTracer Pro (monthly, yearly or lifetime) adds the Broadcast, Comet and Ball styles, a target marker, 4K export and no watermark. You can try every Pro look on your own shot and only pay to share one." } },
+        { "@type": "Question", "name": "Do I need an account, and where do my videos go?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No account is needed. Swing detection and ball tracking run on the iPhone, and your videos stay on it until you share or save one." } },
+        { "@type": "Question", "name": "How does SimpleTracer trace the golf ball?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It finds the ball on its own, locks on before the swing, and follows it frame by frame while recording in 4K at 60 frames per second. It steadies the scene in real time, so the line stays put while you zoom or the phone moves, and when the ball leaves the frame it keeps tracing on the predicted flight. It shows where the ball lands, estimates the carry, and can mark your target." } },
+        { "@type": "Question", "name": "Is there an Android version?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Both apps are made for iPhone." } }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap top">
+  <a class="studio" href="/">Simple Golf Apps</a>
+  <nav class="home-nav" aria-label="Site">
+    <a href="#apps">Apps</a>
+    <a href="#faq">Questions</a>
+    <a href="#maker">About</a>
+    <a href="#support">Support</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <div class="hero">
+    <h1>Golf apps that just work.</h1>
+    <p>Optimized iPhone apps for filming your golf swing and golf ball.</p>
+  </div>
+
+  <section id="apps" aria-label="Apps" class="shelf">
+    <article class="app rangebuddy" aria-labelledby="rb-name">
+      <div class="footage">
+        <video class="loop" src="/assets/img/rangebuddy-count.mp4" poster="/assets/img/rangebuddy-count.jpg" autoplay muted loop playsinline preload="metadata" aria-label="RangeBuddy recording at the range: the swing count goes from 0 to 1 and the swing drops into the gallery"></video>
+        <span class="where">At the range</span>
+      </div>
+      <div class="app-body">
+        <div class="app-title">
+          <img src="/assets/img/rangebuddy-icon.svg" alt="" width="56" height="56">
+          <div><h2 id="rb-name">RangeBuddy</h2><p>Golf practice camera</p></div>
+        </div>
+        <p class="slogan">The best driving range 📷 camera app.</p>
+        <p class="what">Set your iPhone down at the driving range and hit balls. It clips every swing and traces every shot on its own.</p>
+        <p class="facts">Films down the line or face on, and sorts swings by session.</p>
+        <div class="app-actions">
+          <a class="button" href="/rangebuddy/get/">Get RangeBuddy</a>
+          <span class="quiet"><a href="/rangebuddy/">More</a><a href="/rangebuddy/support/">Support</a></span>
+        </div>
+      </div>
+    </article>
+
+    <article class="app simpletracer" aria-labelledby="st-name">
+      <div class="footage">
+        <video class="loop" src="/assets/img/simpletracer-trace.mp4" poster="/assets/img/simpletracer-trace.jpg" autoplay muted loop playsinline preload="metadata" aria-label="SimpleTracer filming a tee shot: the ball is found, then its flight is traced live as it flies"></video>
+        <span class="where">On the course</span>
+      </div>
+      <div class="app-body">
+        <div class="app-title">
+          <img src="/assets/img/simpletracer-icon.svg" alt="" width="56" height="56">
+          <div><h2 id="st-name">SimpleTracer</h2><p>Golf shot tracer</p></div>
+        </div>
+        <p class="slogan">Real-time shot tracer.</p>
+        <p class="what">A robust shot tracer for any shot you film. The line follows the golf ball live, holds steady while you zoom or move, and keeps going after the ball leaves the frame.</p>
+        <p class="facts">Records 4K at 60 fps, with zoom and a target marker.</p>
+        <div class="app-actions">
+          <a class="button" href="/simpletracer/get/">Get SimpleTracer</a>
+          <span class="quiet"><a href="/simpletracer/">More</a><a href="/simpletracer/support/">Support</a></span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="block" aria-labelledby="pick-heading">
+    <h2 id="pick-heading">Which one is for me?</h2>
+    <ul class="pick">
+      <li><img src="/assets/img/rangebuddy-icon.svg" alt="" width="56" height="56"><div><strong>Practising alone at the range</strong><span>RangeBuddy films a whole bucket hands free and sorts every swing for you.</span></div></li>
+      <li><img src="/assets/img/simpletracer-icon.svg" alt="" width="56" height="56"><div><strong>Adding a tracer to your shot</strong><span>SimpleTracer is a robust shot tracer: it draws the ball’s flight live as you film, even zoomed in or after the ball leaves the frame.</span></div></li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="promise-heading">
+    <h2 id="promise-heading">Every app, the same promises</h2>
+    <ul class="promises">
+      <li><strong>No account</strong><span>Open the app and start filming. Nothing to sign up for.</span></li>
+      <li><strong>Your swings stay on your iPhone</strong><span>Tracking runs on the phone. Videos leave it only when you share them.</span></li>
+      <li><strong>Made for iPhone</strong><span>Native iPhone design, tuned for the newest cameras.</span></li>
+    </ul>
+  </section>
+
+
+  <section class="block" id="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Questions</h2>
+    <div class="faq">
+      <details open><summary>What is the difference between RangeBuddy and SimpleTracer?</summary><p>RangeBuddy is for practising alone at the driving range: set your iPhone down, start once, and it saves every swing as its own clip with the shot traced. SimpleTracer is a robust shot tracer for any shot you film: it draws the ball’s flight live, in 4K at 60 fps, even when you zoom in or the ball leaves the frame.</p></details>
+      <details><summary>Are the apps free?</summary><p>Both are free to download. In RangeBuddy, recording, the tracer, review, drawing and sharing are free; RangeBuddy Plus+ is an optional one-time purchase, not a subscription, that adds tracer styles, colour themes, app icons and watermarks. In SimpleTracer, live tracing, carry and saving are free in the Raw and Filled styles; SimpleTracer Pro (monthly, yearly or lifetime) adds the Broadcast, Comet and Ball styles, a target marker, 4K export and no watermark. You can try every Pro look on your own shot and only pay to share one.</p></details>
+      <details><summary>Do I need an account, and where do my videos go?</summary><p>No account is needed. Swing detection and ball tracking run on the iPhone, and your videos stay on it until you share or save one.</p></details>
+      <details><summary>How does SimpleTracer trace the golf ball?</summary><p>It finds the ball on its own, locks on before the swing, and follows it frame by frame while recording in 4K at 60 frames per second. It steadies the scene in real time, so the line stays put while you zoom or the phone moves, and when the ball leaves the frame it keeps tracing on the predicted flight. It shows where the ball lands, estimates the carry, and can mark your target.</p></details>
+      <details><summary>Is there an Android version?</summary><p>No. Both apps are made for iPhone.</p></details>
+    </div>
+  </section>
+
+  <section class="block" id="maker" aria-labelledby="maker-heading">
+    <div class="maker">
+      <img src="/assets/img/maker-photo.jpg" alt="Keping, who makes the apps" width="88" height="88" loading="lazy">
+      <div>
+        <h2 id="maker-heading">Hi, I’m Keping</h2>
+        <p>A 25-handicap golfer ⛳ and software engineer in Toronto 🇨🇦. Most golf apps felt slow, dated and expensive, so I build the ones I wanted: beautiful, native to iPhone, and fun to use.</p>
+        <div class="links">
+          <a href="https://www.instagram.com/side_quests_mainly">Instagram @side_quests_mainly</a>
+          <a href="mailto:keplee99@gmail.com">Email me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot" id="support">
+  <div><h3>RangeBuddy</h3><ul><li><a href="/rangebuddy/support/">Support</a></li><li><a href="/rangebuddy/privacy/">Privacy</a></li></ul></div>
+  <div><h3>SimpleTracer</h3><ul><li><a href="/simpletracer/support/">Support</a></li><li><a href="/simpletracer/privacy/">Privacy</a></li></ul></div>
+  <div><h3>Contact</h3><ul><li><a href="mailto:keplee99@gmail.com">keplee99@gmail.com</a></li></ul></div>
+  <div><h3>Simple Golf Apps</h3><ul><li>© 2026 Keping</li></ul></div>
+</footer>
+
+<script>
+  // The range loop plays only when motion is allowed and it is on screen; otherwise its poster shows.
+  (function () {
+    var still = matchMedia("(prefers-reduced-motion: reduce)");
+    document.querySelectorAll("video.loop").forEach(function (video) {
+      if (!("IntersectionObserver" in window)) return;
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting && !still.matches) video.play().catch(function () {});
+          else video.pause();
+        });
+      }).observe(video);
+    });
+  })();
+</script>
+</body>
+</html>

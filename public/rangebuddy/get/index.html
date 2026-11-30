@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get RangeBuddy</title>
+<meta name="description" content="RangeBuddy films your range session for you: prop your iPhone up, start once and hit. Every swing saves as its own clip with the ball flight traced. Free, no account.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F5F6F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/img/rangebuddy-icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/evolventa-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>
+  // Where links and the QR code on shared videos lead. Empty: show this page ("coming soon").
+  // At launch set it to the App Store link, e.g. "https://apps.apple.com/app/id0000000000?pt=PROVIDER&ct=badge",
+  // or replace this page with a line in /_redirects. Query parameters on this URL (?ct=badge) are passed on.
+  var TARGET = "";
+  if (TARGET) {
+    var target = new URL(TARGET);
+    new URLSearchParams(location.search).forEach(function (value, key) {
+      if (!target.searchParams.has(key)) target.searchParams.set(key, value);
+    });
+    location.replace(target.toString());
+  }
+</script>
+</head>
+<body class="rangebuddy">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap top">
+  <a class="studio" href="/">Simple Golf Apps</a>
+  <nav aria-label="Apps"><a href="/rangebuddy/" aria-current="page">RangeBuddy</a><a href="/simpletracer/">SimpleTracer</a></nav>
+</header>
+
+<main id="main" class="wrap narrow">
+  <div class="appbar">
+    <a class="lockup" href="/rangebuddy/" aria-label="RangeBuddy"><span class="rb-wordmark" aria-hidden="true"></span><picture aria-hidden="true"><source srcset="/assets/brand/rangebuddy-logo-dark.svg" media="(prefers-color-scheme: dark)"><img class="rb-logo" src="/assets/brand/rangebuddy-logo.svg" alt="" height="37"></picture></a>
+    <nav class="segmented" aria-label="RangeBuddy pages"><a href="/rangebuddy/">About</a><a href="/rangebuddy/support/">Support</a><a href="/rangebuddy/privacy/">Privacy</a></nav>
+  </div>
+
+  <h1 class="title">The best driving range 📷 camera app.</h1>
+  <p class="lede">Auto swing capture and auto tracer. Hands free. Effortless.</p>
+
+  <section aria-labelledby="soon-heading">
+    <h2 class="visually-hidden" id="soon-heading">Availability</h2>
+    <div class="group">
+      <div class="callout">
+        <img src="/assets/img/rangebuddy-icon.svg" alt="" width="56" height="56">
+        <div>
+          <h3>Coming soon to the App Store</h3>
+          <p>RangeBuddy is almost ready. Leave your email and we’ll tell you the day it’s out.</p>
+        </div>
+      </div>
+      <div class="actions"><a class="button" href="mailto:keplee99@gmail.com?subject=Tell%20me%20when%20RangeBuddy%20launches">Tell me when it’s out</a></div>
+    </div>
+    <p class="section-footer">Or read <a href="/rangebuddy/">what RangeBuddy does</a>.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <div><h3>RangeBuddy</h3><ul><li><a href="/rangebuddy/">About</a></li><li><a href="/rangebuddy/support/">Support</a></li><li><a href="/rangebuddy/privacy/">Privacy</a></li></ul></div>
+  <div><h3>SimpleTracer</h3><ul><li><a href="/simpletracer/">About</a></li><li><a href="/simpletracer/support/">Support</a></li><li><a href="/simpletracer/privacy/">Privacy</a></li></ul></div>
+  <div><h3>Contact</h3><ul><li><a href="mailto:keplee99@gmail.com">keplee99@gmail.com</a></li></ul></div>
+  <div><h3><a href="/">Simple Golf Apps</a></h3><ul><li>© 2026 Keping</li></ul></div>
+</footer>
+</body>
+</html>

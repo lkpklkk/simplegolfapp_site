@@ -1,0 +1,282 @@
+/* simplegolfapp.co: one stylesheet for every page.
+   Home: a neutral studio shelf (SimpleTracer's Paper / Broadcast neutrals) that
+   holds one card per app, each card in its own app's colours. Type: Evolventa Bold for marketing
+   headlines only (brand.md), Merriweather for everything read. Orange is only ever the ball and its
+   flight, which appear here only inside real footage. */
+
+@font-face { font-family: "Merriweather"; src: url("../fonts/merriweather-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Merriweather"; src: url("../fonts/merriweather-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+/* Evolventa Bold, Latin subset (pyftsubset; 23 KB instead of the 128 KB TTF). */
+@font-face { font-family: "Evolventa"; src: url("../fonts/evolventa-700.woff") format("woff"); font-weight: 700; font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+  /* Studio neutrals (SimpleTracer brand: Paper, Broadcast, Graphite, Steel). */
+  --ground: #F5F6F2;
+  --surface: #FFFFFF;
+  --text: #111214;
+  --secondary: #3A3E44;
+  --tertiary: #5F646B;
+  --separator: rgba(17, 18, 20, 0.12);
+  --chip: rgba(17, 18, 20, 0.06);
+  /* Per-app action colours (each app's AppAction). */
+  --rb-action: #3F6B4F;   --rb-on-action: #FFFFFF; --rb-tint: #F3F0E6;
+  --st-action: #111214;   --st-on-action: #F5F6F2; --st-tint: #EEF0EA;
+  --radius: 1.75rem;
+  --inset: 0.75rem;       /* card padding around its footage */
+  --display: "Evolventa", "Avenir Next", system-ui, sans-serif;
+  --body: "Merriweather", Georgia, serif;
+  /* Motion tokens (brand.md): Tap 0.25 s, Fade ease-out 0.2 s, stagger 0.06 s. */
+  --tap: 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+  --fade: 0.2s ease-out;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #111214;
+    --surface: #1C1D20;
+    --text: #F5F6F2;
+    --secondary: #C9CDD1;
+    --tertiary: #9AA0A6;
+    --separator: rgba(245, 246, 242, 0.14);
+    --chip: rgba(245, 246, 242, 0.08);
+    --rb-action: #8DB99E; --rb-on-action: #1F2F2A; --rb-tint: #1E2621;
+    --st-action: #C6F432; --st-on-action: #111214; --st-tint: #08080A; /* Lock Lime only on dark */
+  }
+}
+@media (prefers-contrast: more) {
+  :root { --secondary: var(--text); --tertiary: var(--text); --separator: rgba(127, 127, 127, 0.5); }
+}
+@supports (font: -apple-system-body) { html { font: -apple-system-body; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--ground); color: var(--text);
+  font-family: var(--body); font-size: 1rem; line-height: 1.6;
+  -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility;
+}
+a { color: inherit; text-underline-offset: 0.18em; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; border-radius: 8px; }
+img, video { display: block; max-width: 100%; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 0.5rem; background: var(--surface); padding: 0.75rem 1rem; z-index: 2; }
+
+.wrap {
+  max-width: 68rem; margin: 0 auto;
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+}
+
+/* Header: the studio name as text (no studio logo exists; don't invent one). */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: max(1.25rem, env(safe-area-inset-top)); padding-bottom: 0.5rem; }
+.studio { font-family: var(--display); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.top nav { display: flex; gap: 0.25rem; }
+.top nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 0.75rem; border-radius: 999px; text-decoration: none; font-size: 0.9375rem; color: var(--secondary); }
+.top nav a:hover { background: var(--chip); color: var(--text); }
+.studio { white-space: nowrap; }
+/* App pages name both apps in the header; on a phone they wrap under the studio name. */
+.top { flex-wrap: wrap; row-gap: 0; }
+@media (max-width: 30rem) { .top nav:not(.home-nav) { margin-left: -0.75rem; } }
+@media (max-width: 30rem) { .home-nav a:not(:last-child) { display: none; } } /* phones: Support only */
+
+/* Hero: one plain promise. Marketing headline scale 49 / 39 / 31 px. */
+.hero { padding: 2.5rem 0 2rem; max-width: 44rem; } /* short, so the loops are in the first view */
+.hero h1, .block h2, .app-title h2 { text-wrap: balance; }
+.hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.9375rem, 1.2rem + 3vw, 3.0625rem); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 1rem; }
+.hero p { margin: 0; font-size: 1.125rem; color: var(--secondary); max-width: 36rem; }
+
+/* App shelf: one card per app. Two across on wide screens; a third app just adds a card. */
+.shelf { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.25rem; }
+.app {
+  --action: var(--rb-action); --on-action: var(--rb-on-action); --tint: var(--rb-tint);
+  background: var(--surface); border-radius: var(--radius); padding: var(--inset);
+  display: flex; flex-direction: column;
+  border: 1px solid var(--separator); /* an edge, not the stock soft shadow */
+}
+.app.simpletracer { --action: var(--st-action); --on-action: var(--st-on-action); --tint: var(--st-tint); }
+/* Footage sits inside the card, its corner concentric with the card's: radius − inset. */
+/* Both loops are recorded from the apps themselves, portrait 4:5 (RangeBuddy: onboarding page 1's
+   swing count; SimpleTracer: a live trace from the capture screen). */
+.footage { position: relative; aspect-ratio: 4 / 5; border-radius: calc(var(--radius) - var(--inset)); overflow: hidden; background: var(--tint); }
+.footage img, .footage video { width: 100%; height: 100%; object-fit: cover; }
+/* The page-1 recording carries the app card's own rounded corners: clip a hair inside them. */
+.rangebuddy .footage { border-radius: 5.6% / 4.5%; }
+.where {
+  position: absolute; left: 0.75rem; top: 0.75rem; /* top-left: the apps' own counters sit along the bottom */
+  padding: 0.3rem 0.7rem; border-radius: 999px; font-size: 0.8125rem; font-weight: 700;
+  background: rgba(17, 18, 20, 0.62); color: #F5F6F2;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+@media (prefers-reduced-transparency: reduce) { .where { background: #111214; } }
+
+.app-body { padding: 1.25rem 0.75rem 0.75rem; display: flex; flex-direction: column; gap: 0.75rem; flex: 1; }
+.app-title { display: flex; align-items: center; gap: 0.875rem; }
+.app-title img { width: 3.5rem; height: 3.5rem; border-radius: 0.875rem; flex: none; box-shadow: 0 0 0 1px var(--separator); }
+.app-title h2 { margin: 0; font-family: var(--display); font-size: 1.5rem; line-height: 1.1; letter-spacing: -0.01em; }
+.app-title p { margin: 0.2rem 0 0; color: var(--tertiary); font-size: 0.875rem; }
+.slogan { margin: 0; font-weight: 700; font-size: 1.125rem; line-height: 1.4; }
+.what { margin: 0; color: var(--secondary); font-size: 0.9375rem; max-width: 62ch; }
+/* One true detail per app, in the app's own terms. */
+.facts { margin: 0; font-size: 0.875rem; color: var(--tertiary); }
+.app-actions { margin-top: auto; padding-top: 0.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
+.button {
+  min-height: 50px; padding: 0 1.5rem; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--action); color: var(--on-action); font-weight: 700; text-decoration: none;
+  transition: transform var(--tap), filter var(--tap);
+}
+.button:hover { filter: brightness(1.08); }
+.button:active { transform: scale(0.98); filter: brightness(0.92); } /* the shared press */
+.quiet { display: inline-flex; gap: 1rem; font-size: 0.9375rem; }
+.quiet a { min-height: 44px; display: inline-flex; align-items: center; color: var(--secondary); }
+
+/* Which one: two plain rows. */
+section.block { margin-top: 4rem; }
+.block h2 { font-family: var(--display); font-size: clamp(1.5rem, 1.1rem + 1.4vw, 1.9375rem); line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 1.25rem; }
+.pick { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); margin: 0; padding: 0; list-style: none; }
+.pick li { border-top: 1px solid var(--separator); padding-top: 1rem; display: flex; gap: 1rem; align-items: flex-start; }
+.pick li > div { min-width: 0; }
+.pick img { width: 2.25rem; height: 2.25rem; border-radius: 0.55rem; flex: none; margin-top: 0.15rem; }
+.pick strong { display: block; }
+.pick span { color: var(--secondary); font-size: 0.9375rem; }
+
+/* Shared promises. */
+.promises { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.5rem 2rem; margin: 0; padding: 0; list-style: none; }
+.promises li { border-top: 1px solid var(--separator); padding-top: 1rem; }
+.promises strong { display: block; margin-bottom: 0.25rem; }
+.promises span { color: var(--secondary); font-size: 0.9375rem; }
+
+/* Maker. */
+.maker { display: flex; gap: 1.5rem; align-items: flex-start; border-top: 1px solid var(--separator); padding-top: 2rem; }
+.maker > div { min-width: 0; }
+.maker h2 { font-size: 1.5rem; margin-top: 0; }
+.maker img { width: 5.5rem; height: 5.5rem; border-radius: 50%; flex: none; object-fit: cover; }
+.maker h2 { margin-bottom: 0.5rem; }
+.maker p { margin: 0 0 0.75rem; color: var(--secondary); max-width: 62ch; }
+.maker .links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-weight: 700; }
+.maker .links a { min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 34rem) { .maker { flex-direction: column; } }
+
+/* Footer: every app's pages, so support is one tap from anywhere. */
+.foot { margin-top: 4rem; padding-top: 2rem; padding-bottom: max(2.5rem, env(safe-area-inset-bottom)); border-top: 1px solid var(--separator); display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); font-size: 0.875rem; color: var(--tertiary); }
+.foot h3 { margin: 0 0 0.25rem; font-size: 0.875rem; color: var(--text); }
+.foot ul { margin: 0; padding: 0; list-style: none; }
+.foot a { color: var(--secondary); display: inline-block; padding: 0.2rem 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: filter var(--tap); }
+  .button:active { transform: none; }
+}
+
+/* Questions: native disclosure rows, open by default on the first. Answers stay in the HTML so
+   search engines and AI assistants read them without running script. */
+.faq { border-top: 1px solid var(--separator); }
+.faq details { border-bottom: 1px solid var(--separator); }
+.faq summary {
+  list-style: none; cursor: pointer; min-height: 44px; padding: 1rem 2rem 1rem 0; position: relative;
+  font-weight: 700;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: ""; position: absolute; right: 0.25rem; top: 1.35rem;
+  width: 0.55rem; height: 0.55rem; border-right: 2px solid var(--tertiary); border-bottom: 2px solid var(--tertiary);
+  transform: rotate(45deg); transition: transform var(--tap);
+}
+.faq details[open] summary::after { transform: rotate(-135deg); }
+.faq p { margin: 0 0 1.25rem; color: var(--secondary); max-width: 68ch; }
+@media (prefers-reduced-motion: reduce) { .faq summary::after { transition: none; } }
+
+/* ---------------------------------------------------------------------------------------------
+   App pages (about, support, privacy, get). The page's <body> names its app, which sets the
+   action colour; everything else stays on the studio neutrals. */
+body.rangebuddy  { --action: var(--rb-action); --on-action: var(--rb-on-action); --tint: var(--rb-tint); }
+body.simpletracer { --action: var(--st-action); --on-action: var(--st-on-action); --tint: var(--st-tint); }
+body.rangebuddy a.inline, body.simpletracer a.inline { color: var(--text); }
+
+.narrow { max-width: 46rem; }
+.top nav a[aria-current="page"] { color: var(--text); background: var(--chip); }
+
+/* The app's own logo, as shipped (brand.md): RangeBuddy's wordmark then golfer, feet on the
+   baseline; SimpleTracer's icon tile then wordmark, the tile 1.6x the capitals, centred on them. */
+.lockup { display: inline-flex; align-items: flex-end; gap: 0.3rem; color: var(--text); text-decoration: none; min-height: 44px; }
+.lockup .rb-wordmark {
+  display: block; height: 2rem; aspect-ratio: 292.8 / 64; background: currentColor;
+  -webkit-mask: url("../brand/rangebuddy-wordmark.svg") no-repeat left center / contain;
+          mask: url("../brand/rangebuddy-wordmark.svg") no-repeat left center / contain;
+}
+.lockup .rb-logo { height: 2.3rem; width: auto; margin-bottom: 0.41rem; }
+.lockup.st { align-items: flex-start; gap: 0.37rem; }
+.lockup .st-tile { width: 1.78rem; height: 1.78rem; border-radius: 0.4rem; margin-top: 0.15rem; }
+.lockup .st-wordmark {
+  display: block; height: 2rem; aspect-ratio: 290.9 / 64; background: currentColor;
+  -webkit-mask: url("../brand/simpletracer-wordmark.svg") no-repeat left center / contain;
+          mask: url("../brand/simpletracer-wordmark.svg") no-repeat left center / contain;
+}
+
+/* The app's own row of pages: a segmented control, as in the old sites. */
+.appbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.5rem; }
+.segmented { display: inline-flex; padding: 2px; border-radius: 999px; background: var(--chip); }
+.segmented a {
+  min-height: 44px; min-width: 5.5rem; padding: 0.5rem 1rem; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--text); font-size: 0.875rem; font-weight: 700; text-decoration: none;
+}
+.segmented a[aria-current="page"] { background: var(--surface); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+@media (max-width: 30rem) { .segmented { width: 100%; } .segmented a { flex: 1 1 0; min-width: 0; } }
+
+.title { margin: 2rem 0 0.25rem; font-family: var(--display); font-size: clamp(1.9375rem, 1.5rem + 1.6vw, 2.4375rem); line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+.lede { margin: 0 0 0.5rem; color: var(--secondary); font-size: 1.0625rem; max-width: 40rem; }
+.updated { margin: 0; color: var(--tertiary); font-size: 0.8125rem; }
+
+/* Inset grouped lists, like iOS Settings. Class names are the ones Tools/Support/render_site_faq.py
+   writes into the support pages; keep them. */
+main.narrow section { margin-top: 2rem; }
+.section-header { margin: 0 0 0.5rem; padding: 0 1rem; color: var(--tertiary); font-family: var(--body); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.02em; }
+.section-footer { margin: 0.5rem 0 0; padding: 0 1rem; color: var(--tertiary); font-size: 0.8125rem; }
+.group { margin: 0; padding: 0; list-style: none; background: var(--surface); border-radius: 1rem; overflow: hidden; border: 1px solid var(--separator); }
+.row { position: relative; display: flex; align-items: flex-start; gap: 0.875rem; min-height: 44px; padding: 0.75rem 1rem; }
+.row + .row::before { content: ""; position: absolute; top: 0; right: 0; left: var(--separator-inset, 1rem); border-top: 1px solid var(--separator); }
+.group.has-icons { --separator-inset: 3.75rem; }
+.row-body { flex: 1 1 auto; min-width: 0; }
+.row-title { margin: 0; font-weight: 700; }
+.row-text { margin: 0.125rem 0 0; color: var(--secondary); font-size: 0.9375rem; }
+.row-value { flex: none; color: var(--secondary); }
+.row.summary { align-items: center; }
+.tile { flex: none; width: 1.875rem; height: 1.875rem; margin-top: 0.1rem; border-radius: 0.5rem; display: grid; place-items: center; background: var(--action); color: var(--on-action); }
+.tile svg { width: 1.125rem; height: 1.125rem; }
+.step-number { flex: none; width: 1.875rem; height: 1.875rem; border-radius: 999px; display: grid; place-items: center; background: var(--chip); color: var(--text); font-weight: 700; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.prose { padding: 1rem; }
+.prose p { margin: 0; }
+.prose p + p, .prose ul { margin-top: 0.75rem; }
+.prose ul { padding-left: 1.25rem; margin-bottom: 0; }
+.prose li + li { margin-top: 0.375rem; }
+.callout { padding: 1.25rem 1rem; display: flex; gap: 1rem; align-items: center; }
+.callout img { flex: none; width: 3.5rem; height: 3.5rem; border-radius: 0.875rem; }
+.callout h2, .callout h3 { margin: 0; font-size: 1.25rem; line-height: 1.3; }
+.callout p { margin: 0.25rem 0 0; color: var(--secondary); font-size: 0.9375rem; }
+.actions { padding: 0 1rem 1rem; }
+.badge { display: inline-block; padding: 0.25rem 0.625rem; border-radius: 999px; background: var(--chip); font-size: 0.8125rem; font-weight: 700; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+
+details.row { display: block; padding: 0; }
+details.row summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.75rem; min-height: 44px; padding: 0.75rem 1rem; font-weight: 700; }
+details.row summary::-webkit-details-marker { display: none; }
+details.row summary::after { content: ""; flex: none; margin-left: auto; width: 0.55rem; height: 0.55rem; border-right: 2px solid var(--tertiary); border-bottom: 2px solid var(--tertiary); transform: rotate(-45deg); transition: transform var(--tap); }
+details.row[open] summary::after { transform: rotate(45deg); }
+details.row .answer { padding: 0 1rem 1rem; color: var(--secondary); font-size: 0.9375rem; }
+details.row .answer p { margin: 0; }
+details.row .answer a { color: var(--text); }
+.swatch { display: inline-block; width: 1rem; height: 0.25rem; border-radius: 2px; vertical-align: middle; margin-right: 0.35rem; }
+.swatch.tracer { background: #F05A1A; }   /* the tracer's own orange */
+.swatch.projected { background: #FFD60A; }
+@media (prefers-reduced-motion: reduce) { details.row summary::after { transition: none; } }
+
+/* App about page: words beside the app's own recording. */
+.app-hero { display: grid; gap: 2rem; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); padding-top: 1rem; }
+.app-hero .footage { border-radius: 1.25rem; }
+.app-hero .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 1.25rem; }
+@media (max-width: 46rem) { .app-hero { grid-template-columns: 1fr; } .app-hero .footage { max-width: 24rem; } }
+.features { display: grid; gap: 1.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); margin: 0; padding: 0; list-style: none; }
+.features li { border-top: 1px solid var(--separator); padding-top: 1rem; }
+.features h3 { margin: 0 0 0.25rem; font-size: 1rem; }
+.features p { margin: 0; color: var(--secondary); font-size: 0.9375rem; }
+.features p + p { margin-top: 0.5rem; }
