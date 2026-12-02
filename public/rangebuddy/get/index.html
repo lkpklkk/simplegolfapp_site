@@ -12,10 +12,9 @@
 <link rel="preload" href="/assets/fonts/evolventa-700.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script>
-  // Where links and the QR code on shared videos lead. Empty: show this page ("coming soon").
-  // At launch set it to the App Store link, e.g. "https://apps.apple.com/app/id0000000000?pt=PROVIDER&ct=badge",
-  // or replace this page with a line in /_redirects. Query parameters on this URL (?ct=badge) are passed on.
-  var TARGET = "";
+  // Where links and the QR code on shared videos lead: RangeBuddy on the App Store (live 2026-12-02).
+  // Query parameters on this URL (?ct=badge) are passed on, unless the store link already has them.
+  var TARGET = "https://apps.apple.com/us/app/rangebuddy-golf-practice-cam/id6836084351?itscg=30200&itsct=apps_box_link&mttnsubad=6836084351";
   if (TARGET) {
     var target = new URL(TARGET);
     new URLSearchParams(location.search).forEach(function (value, key) {
@@ -48,11 +47,11 @@
       <div class="callout">
         <img src="/assets/img/rangebuddy-icon.svg" alt="" width="56" height="56">
         <div>
-          <h3>Coming soon to the App Store</h3>
-          <p>RangeBuddy is almost ready. Leave your email and we’ll tell you the day it’s out.</p>
+          <h3>RangeBuddy is on the App Store</h3>
+          <p>Free to download, no account. Opening the App Store…</p>
         </div>
       </div>
-      <div class="actions"><a class="button" href="mailto:keplee99@gmail.com?subject=Tell%20me%20when%20RangeBuddy%20launches">Tell me when it’s out</a></div>
+      <div class="actions"><a class="button" href="https://apps.apple.com/us/app/rangebuddy-golf-practice-cam/id6836084351?itscg=30200&amp;itsct=apps_box_link&amp;mttnsubad=6836084351">Get it on the App Store</a></div>
     </div>
     <p class="section-footer">Or read <a href="/rangebuddy/">what RangeBuddy does</a>.</p>
   </section>
