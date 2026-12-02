@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://simplegolfapp.co/sitemap.xml
+Sitemap: https://simplegolfapps.co/sitemap.xml

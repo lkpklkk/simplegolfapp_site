@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Add each app's pages here as they are built. /get/ pages are redirects and stay out. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://simplegolfapp.co/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://simplegolfapp.co/rangebuddy/</loc></url>
-  <url><loc>https://simplegolfapp.co/rangebuddy/support/</loc></url>
-  <url><loc>https://simplegolfapp.co/rangebuddy/privacy/</loc></url>
-  <url><loc>https://simplegolfapp.co/simpletracer/</loc></url>
-  <url><loc>https://simplegolfapp.co/simpletracer/support/</loc></url>
-  <url><loc>https://simplegolfapp.co/simpletracer/privacy/</loc></url>
+  <url><loc>https://simplegolfapps.co/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://simplegolfapps.co/rangebuddy/</loc></url>
+  <url><loc>https://simplegolfapps.co/rangebuddy/support/</loc></url>
+  <url><loc>https://simplegolfapps.co/rangebuddy/privacy/</loc></url>
+  <url><loc>https://simplegolfapps.co/simpletracer/</loc></url>
+  <url><loc>https://simplegolfapps.co/simpletracer/support/</loc></url>
+  <url><loc>https://simplegolfapps.co/simpletracer/privacy/</loc></url>
 </urlset>

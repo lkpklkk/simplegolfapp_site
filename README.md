@@ -1,4 +1,4 @@
-# simplegolfapp.co
+# simplegolfapps.co
 
 The website for Simple Golf Apps: RangeBuddy and SimpleTracer on one domain. It replaces the two
 GitHub Pages sites ([RangeBuddy-site](https://github.com/lkpklkk/RangeBuddy-site),
@@ -68,7 +68,7 @@ npx wrangler deploy
 
 or connect this repo in the Cloudflare dashboard (Workers & Pages › Create › Import a repository)
 so every push to `main` deploys. In the dashboard, also add a Redirect Rule for
-`www.simplegolfapp.co/*` to `https://simplegolfapp.co/${1}` (301), with a proxied `www` DNS record.
+`www.simplegolfapps.co/*` to `https://simplegolfapps.co/${1}` (301), with a proxied `www` DNS record.
 
 ## Launch checklist
 
@@ -87,7 +87,7 @@ so every push to `main` deploys. In the dashboard, also add a Redirect Rule for
    Then drop the old pages from `render_site_faq.py`'s `PAGES`.
 3. In GolfApps, change each app's `ApplicationConfiguration` (`privacyURL`, `shareURL`, the share
    badge's `link`, which becomes the QR code) to the new URLs, e.g.
-   `https://simplegolfapp.co/simpletracer/get/?ct=badge`, and the support and privacy URLs in App
+   `https://simplegolfapps.co/simpletracer/get/?ct=badge`, and the support and privacy URLs in App
    Store Connect.
 4. Add the domain to Google Search Console and Bing Webmaster Tools and submit `sitemap.xml`.
 5. At each app's launch: set `TARGET` in its `get/index.html` (or add a `_redirects` line), and add

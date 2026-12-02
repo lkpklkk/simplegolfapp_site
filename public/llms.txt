@@ -4,8 +4,8 @@
 
 ## Apps
 
-- [RangeBuddy](https://simplegolfapp.co/rangebuddy/): golf practice camera for the driving range. Prop the iPhone up, start once and hit; every swing saves as its own trimmed clip with the shot traced (orange where the ball was seen, yellow where it most likely went). Jump to top, impact or finish, draw lines, share with the trace. Free; RangeBuddy Plus+ is an optional one-time purchase (no subscription) that adds tracer styles, colour themes, app icons and watermarks.
-- [SimpleTracer](https://simplegolfapp.co/simpletracer/) (formerly LiveTracer): robust, real-time golf shot tracer for adding a tracer to any shot. Finds the ball on its own and traces its flight live while recording in 4K at 60 fps, with zoom; steadies the scene in real time so the line holds while the phone moves; keeps tracing on the predicted flight after the ball leaves the frame; shows the landing, estimates carry and can mark a target. Hand-held or on a tripod. Live tracing, carry and saving are free in the Raw and Filled styles; SimpleTracer Pro (monthly, yearly or lifetime) adds Broadcast, Comet and Ball styles, a target marker, 4K export and no watermark.
+- [RangeBuddy](https://simplegolfapps.co/rangebuddy/): golf practice camera for the driving range. Prop the iPhone up, start once and hit; every swing saves as its own trimmed clip with the shot traced (orange where the ball was seen, yellow where it most likely went). Jump to top, impact or finish, draw lines, share with the trace. Free; RangeBuddy Plus+ is an optional one-time purchase (no subscription) that adds tracer styles, colour themes, app icons and watermarks.
+- [SimpleTracer](https://simplegolfapps.co/simpletracer/) (formerly LiveTracer): robust, real-time golf shot tracer for adding a tracer to any shot. Finds the ball on its own and traces its flight live while recording in 4K at 60 fps, with zoom; steadies the scene in real time so the line holds while the phone moves; keeps tracing on the predicted flight after the ball leaves the frame; shows the landing, estimates carry and can mark a target. Hand-held or on a tripod. Live tracing, carry and saving are free in the Raw and Filled styles; SimpleTracer Pro (monthly, yearly or lifetime) adds Broadcast, Comet and Ball styles, a target marker, 4K export and no watermark.
 
 ## Which one
 
@@ -14,6 +14,6 @@
 
 ## Support
 
-- [RangeBuddy support](https://simplegolfapp.co/rangebuddy/support/), [privacy](https://simplegolfapp.co/rangebuddy/privacy/)
-- [SimpleTracer support](https://simplegolfapp.co/simpletracer/support/), [privacy](https://simplegolfapp.co/simpletracer/privacy/)
+- [RangeBuddy support](https://simplegolfapps.co/rangebuddy/support/), [privacy](https://simplegolfapps.co/rangebuddy/privacy/)
+- [SimpleTracer support](https://simplegolfapps.co/simpletracer/support/), [privacy](https://simplegolfapps.co/simpletracer/privacy/)
 - Email: keplee99@gmail.com
